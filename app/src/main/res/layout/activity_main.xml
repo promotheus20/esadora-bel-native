@@ -1,0 +1,1025 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/obsidian_bg">
+
+    <!-- MAIN NATIVE KIOSK CONTENT (Exact 16:9 Fit, Zero Zoom/Lag) -->
+    <LinearLayout
+        android:id="@+id/mainContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- TOP HEADER BAR -->
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:background="#E6050812"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="18dp">
+
+            <ImageView
+                android:id="@+id/ivHeaderLogo"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="Logo ESADORA"
+                android:scaleType="fitCenter"
+                android:src="@drawable/logo_esadora" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-black"
+                        android:letterSpacing="0.15"
+                        android:text="ESADORA"
+                        android:textColor="@color/amber_pale"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_pill_badge"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="2dp"
+                        android:text="TV NATIVE • BEL OFFLINE"
+                        android:textColor="@color/amber_pale"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SD Negeri 1 Sukodono • Jepara"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Top Action Buttons -->
+            <Button
+                android:id="@+id/btnTestMasuk"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:minWidth="0dp"
+                android:paddingHorizontal="11dp"
+                android:text="Tes Masuk"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnTestPulang"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_tv_button_amber"
+                android:focusable="true"
+                android:minWidth="0dp"
+                android:paddingHorizontal="11dp"
+                android:text="Tes Pulang"
+                android:textAllCaps="false"
+                android:textColor="@color/amber_pale"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnSim5s"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:minWidth="0dp"
+                android:paddingHorizontal="11dp"
+                android:text="Simulasi 5d"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnDarkMode"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:minWidth="0dp"
+                android:paddingHorizontal="10dp"
+                android:text="Gelap"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_tv_button"
+                android:focusable="true"
+                android:minWidth="0dp"
+                android:paddingHorizontal="11dp"
+                android:text="Pengaturan"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- MAIN 3/4 LEFT : 1/4 RIGHT SPLIT -->
+        <LinearLayout
+            android:id="@+id/workspaceRow"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp">
+
+            <!-- LEFT 3/4 STAGE (100% Native Obsidian) -->
+            <FrameLayout
+                android:id="@+id/leftStage"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="3"
+                android:background="@drawable/bg_stage_left">
+
+                <!-- Subtle Warm Glow Behind Clock -->
+                <View
+                    android:id="@+id/viewClockAura"
+                    android:layout_width="480dp"
+                    android:layout_height="260dp"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="44dp"
+                    android:background="@drawable/bg_glow_amber" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Status Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvPhaseBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill_badge"
+                            android:paddingHorizontal="14dp"
+                            android:paddingVertical="5dp"
+                            android:text="MENDETEKSI JADWAL WIB..."
+                            android:textColor="@color/amber_pale"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvSimBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_pill_rose"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:text="SIMULASI AKTIF"
+                            android:textColor="@color/rose_light"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/tvTimezone"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="monospace"
+                            android:text="WIB • Asia/Jakarta"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <!-- CENTER HERO CLOCK + COUNTDOWN / APPRECIATION -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="bottom"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvClockHHMM"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="monospace"
+                                android:includeFontPadding="false"
+                                android:shadowColor="#66F59E0B"
+                                android:shadowDx="0"
+                                android:shadowDy="0"
+                                android:shadowRadius="18"
+                                android:text="07:00"
+                                android:textColor="@color/text_primary"
+                                android:textSize="98sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_marginBottom="14dp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvClockSS"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="monospace"
+                                    android:includeFontPadding="false"
+                                    android:shadowColor="#66F59E0B"
+                                    android:shadowRadius="12"
+                                    android:text="00"
+                                    android:textColor="@color/amber_light"
+                                    android:textSize="36sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:letterSpacing="0.16"
+                                    android:text="WIB"
+                                    android:textColor="@color/amber_pale"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="16dp"
+                            android:text="Sabtu, 19 Desember 2026"
+                            android:textColor="#CBD5E1"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <!-- Countdown Card -->
+                        <LinearLayout
+                            android:id="@+id/cardCountdown"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="22dp"
+                            android:background="@drawable/bg_countdown_card"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="20dp"
+                            android:paddingVertical="14dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/tvCdEyebrow"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:letterSpacing="0.12"
+                                        android:text="PRESENSI BERIKUTNYA"
+                                        android:textColor="@color/amber_light"
+                                        android:textSize="11sp"
+                                        android:textStyle="bold" />
+
+                                    <TextView
+                                        android:id="@+id/tvCdTitle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:text="Menghitung jadwal otomatis..."
+                                        android:textColor="@color/text_primary"
+                                        android:textSize="16sp"
+                                        android:textStyle="bold" />
+
+                                    <TextView
+                                        android:id="@+id/tvCdNote"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:text="Presensi masuk 06:00–07:00 WIB"
+                                        android:textColor="@color/text_secondary"
+                                        android:textSize="12sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="end"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/tvCdTimer"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="monospace"
+                                        android:text="00:00:00"
+                                        android:textColor="@color/amber_pale"
+                                        android:textSize="32sp"
+                                        android:textStyle="bold" />
+
+                                    <TextView
+                                        android:id="@+id/tvCdTarget"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="monospace"
+                                        android:text="Target 06:50 WIB"
+                                        android:textColor="@color/text_secondary"
+                                        android:textSize="11sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <ProgressBar
+                                android:id="@+id/pbCountdown"
+                                style="?android:attr/progressBarStyleHorizontal"
+                                android:layout_width="match_parent"
+                                android:layout_height="10dp"
+                                android:layout_marginTop="10dp"
+                                android:max="1000"
+                                android:progress="250"
+                                android:progressDrawable="@drawable/progress_esadora" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/tvProgStart"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="monospace"
+                                    android:text="06:00 WIB"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="11sp" />
+
+                                <TextView
+                                    android:id="@+id/tvProgPct"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="monospace"
+                                    android:text="25%"
+                                    android:textColor="@color/amber_pale"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvProgEnd"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="monospace"
+                                    android:gravity="end"
+                                    android:text="07:00 WIB"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Post-Pulang Appreciation Card -->
+                        <LinearLayout
+                            android:id="@+id/cardAppreciation"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="22dp"
+                            android:background="@drawable/bg_appreciation_card"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="24dp"
+                            android:paddingVertical="18dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_pill_badge"
+                                android:paddingHorizontal="12dp"
+                                android:paddingVertical="3dp"
+                                android:text="KEGIATAN KANTOR HARI INI SELESAI"
+                                android:textColor="@color/amber_pale"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvAppreciationMain"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center"
+                                android:text="@string/appreciation_message"
+                                android:textColor="@color/text_primary"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvAppreciationSub"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center"
+                                android:text="Presensi masuk berikutnya: Besok pukul 06:00 – 07:00 WIB"
+                                android:textColor="#CBD5E1"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Running Marquee Info Bar (Padded cleanly so never clipped) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="34dp"
+                        android:background="#CC050812"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill_badge"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="2dp"
+                            android:text="INFO"
+                            android:textColor="@color/amber_pale"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvTicker"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:ellipsize="marquee"
+                            android:fadingEdgeLength="18dp"
+                            android:marqueeRepeatLimit="marquee_forever"
+                            android:requiresFadingEdge="horizontal"
+                            android:scrollHorizontally="true"
+                            android:singleLine="true"
+                            android:text="@string/ticker_default"
+                            android:textColor="#CBD5E1"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- RIGHT 1/4 PANEL: Isolated Mini YouTube Player (Top) + Native Playlist & Categories (Bottom) -->
+            <LinearLayout
+                android:id="@+id/rightPanel"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.12"
+                android:orientation="vertical">
+
+                <!-- TOP CARD: Mini YouTube 16:9 + Native Controls -->
+                <LinearLayout
+                    android:id="@+id/cardPlayer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_right_card"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <!-- Isolated 16:9 YouTube Player Box -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/ytBoxContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#000000">
+
+                        <WebView
+                            android:id="@+id/ytMiniWebView"
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            app:layout_constraintDimensionRatio="16:9"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <!-- Offline / Paused Badge Overlay -->
+                        <TextView
+                            android:id="@+id/tvYtOverlayTag"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="6dp"
+                            android:background="#B303050C"
+                            android:paddingHorizontal="7dp"
+                            android:paddingVertical="2dp"
+                            android:text="YOUTUBE"
+                            android:textColor="@color/amber_pale"
+                            android:textSize="9sp"
+                            android:textStyle="bold"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- Controls Block (Hidden during Mirror Fullscreen) -->
+                    <LinearLayout
+                        android:id="@+id/musicControlsSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvNowPlayingTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="Memuat daftar YouTube..."
+                            android:textColor="@color/text_primary"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvNowPlayingSub"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:text="Pilih lagu &amp; tekan OK"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="10sp" />
+
+                            <TextView
+                                android:id="@+id/tvMusicStatus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="SIAP"
+                                android:textColor="@color/emerald_light"
+                                android:textSize="9sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <!-- Native D-Pad Player Controls -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="7dp"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/btnPrevTrack"
+                                android:layout_width="0dp"
+                                android:layout_height="31dp"
+                                android:layout_marginEnd="4dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_tv_button"
+                                android:focusable="true"
+                                android:minWidth="0dp"
+                                android:text="⏮"
+                                android:textColor="@color/text_primary"
+                                android:textSize="12sp" />
+
+                            <Button
+                                android:id="@+id/btnPlayPause"
+                                android:layout_width="0dp"
+                                android:layout_height="31dp"
+                                android:layout_marginEnd="4dp"
+                                android:layout_weight="1.3"
+                                android:background="@drawable/bg_tv_button_amber"
+                                android:focusable="true"
+                                android:minWidth="0dp"
+                                android:text="▶"
+                                android:textColor="@color/amber_pale"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <Button
+                                android:id="@+id/btnNextTrack"
+                                android:layout_width="0dp"
+                                android:layout_height="31dp"
+                                android:layout_marginEnd="4dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_tv_button"
+                                android:focusable="true"
+                                android:minWidth="0dp"
+                                android:text="⏭"
+                                android:textColor="@color/text_primary"
+                                android:textSize="12sp" />
+
+                            <Button
+                                android:id="@+id/btnShuffle"
+                                android:layout_width="0dp"
+                                android:layout_height="31dp"
+                                android:layout_marginEnd="4dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_tv_button"
+                                android:focusable="true"
+                                android:minWidth="0dp"
+                                android:text="🔀"
+                                android:textColor="@color/text_primary"
+                                android:textSize="11sp" />
+
+                            <Button
+                                android:id="@+id/btnMirror"
+                                android:layout_width="0dp"
+                                android:layout_height="31dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_tv_button"
+                                android:focusable="true"
+                                android:minWidth="0dp"
+                                android:text="⛶"
+                                android:textColor="@color/amber_pale"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <!-- Mix Volume Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/btnVolDown"
+                                android:layout_width="34dp"
+                                android:layout_height="24dp"
+                                android:background="@drawable/bg_tv_button"
+                                android:focusable="true"
+                                android:minWidth="0dp"
+                                android:padding="0dp"
+                                android:text="−"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/tvVolumeLabel"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="monospace"
+                                android:gravity="center"
+                                android:text="Vol Musik: 65%"
+                                android:textColor="@color/amber_pale"
+                                android:textSize="10sp" />
+
+                            <Button
+                                android:id="@+id/btnVolUp"
+                                android:layout_width="34dp"
+                                android:layout_height="24dp"
+                                android:background="@drawable/bg_tv_button"
+                                android:focusable="true"
+                                android:minWidth="0dp"
+                                android:padding="0dp"
+                                android:text="+"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- BOTTOM CARD: Category Tabs + Curated YouTube & Offline Playlist -->
+                <LinearLayout
+                    android:id="@+id/cardPlaylist"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_right_card"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <!-- Native Category Chips (Horizontal D-Pad Scroll) -->
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/llCatTabs"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <Button android:id="@+id/tabAll" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_cat_chip" android:focusable="true" android:minWidth="0dp" android:paddingHorizontal="8dp" android:text="Acak" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold" />
+                            <Button android:id="@+id/tabPop" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_cat_chip" android:focusable="true" android:minWidth="0dp" android:paddingHorizontal="8dp" android:text="Pop Indo" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold" />
+                            <Button android:id="@+id/tabDenny" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_cat_chip" android:focusable="true" android:minWidth="0dp" android:paddingHorizontal="8dp" android:text="Denny" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold" />
+                            <Button android:id="@+id/tabKoplo" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_cat_chip" android:focusable="true" android:minWidth="0dp" android:paddingHorizontal="8dp" android:text="Koplo" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold" />
+                            <Button android:id="@+id/tabJazz" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_cat_chip" android:focusable="true" android:minWidth="0dp" android:paddingHorizontal="8dp" android:text="Jazz" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold" />
+                            <Button android:id="@+id/tabNostalgia" android:layout_width="wrap_content" android:layout_height="26dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_cat_chip" android:focusable="true" android:minWidth="0dp" android:paddingHorizontal="8dp" android:text="2000an" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="10sp" android:textStyle="bold" />
+                            <Button android:id="@+id/tabOffline" android:layout_width="wrap_content" android:layout_height="26dp" android:background="@drawable/bg_cat_chip" android:focusable="true" android:minWidth="0dp" android:paddingHorizontal="8dp" android:text="Offline" android:textAllCaps="false" android:textColor="@color/emerald_light" android:textSize="10sp" android:textStyle="bold" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvTracks"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="7dp"
+                        android:layout_weight="1"
+                        android:clipToPadding="false"
+                        android:paddingBottom="4dp" />
+
+                    <!-- Compact Schedule Footer -->
+                    <TextView
+                        android:id="@+id/tvScheduleSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:background="#8003050C"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:paddingVertical="5dp"
+                        android:text="Bel Masuk: 06:50 • Pulang: 14:00 WIB"
+                        android:textColor="@color/amber_pale"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- FLOATING MIRROR FULLSCREEN HUD -->
+    <LinearLayout
+        android:id="@+id/mirrorHud"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_countdown_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvMirrorClock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="07:00 WIB"
+            android:textColor="@color/amber_pale"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnExitMirror"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_tv_button_amber"
+            android:focusable="true"
+            android:minWidth="0dp"
+            android:paddingHorizontal="10dp"
+            android:text="Kembali (Back)"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- CINEMATIC BROADCAST OVERLAY (100% Native, Zero Lag) -->
+    <FrameLayout
+        android:id="@+id/broadcastOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/broadcast_scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvBroadcastBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/bg_pill_badge"
+            android:letterSpacing="0.16"
+            android:paddingHorizontal="18dp"
+            android:paddingVertical="6dp"
+            android:text="ESADORA • BEL PRESENSI PULANG"
+            android:textColor="@color/amber_pale"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/llBroadcastOpening"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="110dp"
+            android:alpha="0"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.26"
+                android:text="ESADORA"
+                android:textColor="@color/amber_pale"
+                android:textSize="30sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:letterSpacing="0.12"
+                android:text="SD NEGERI 1 SUKODONO • JEPARA"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvKineticText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="72dp"
+            android:layout_marginTop="44dp"
+            android:alpha="0"
+            android:fontFamily="sans-serif-black"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.28"
+            android:textColor="@color/text_primary"
+            android:textSize="34sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="28dp"
+            android:background="@drawable/bg_right_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="18dp"
+            android:paddingVertical="8dp">
+
+            <TextView
+                android:id="@+id/tvBroadcastPhase"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Memutar nada pembuka..."
+                android:textColor="#CBD5E1"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnStopBroadcast"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="16dp"
+                android:background="@drawable/bg_tv_button_amber"
+                android:focusable="true"
+                android:minWidth="0dp"
+                android:paddingHorizontal="14dp"
+                android:text="Hentikan (Back)"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- FLYING MORPH LOGO -->
+    <ImageView
+        android:id="@+id/ivMorphLogo"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="ESADORA Morph Logo"
+        android:scaleType="fitCenter"
+        android:src="@drawable/logo_esadora"
+        android:visibility="invisible" />
+
+    <!-- ANTI-GLARE DARK SCREENSAVER -->
+    <LinearLayout
+        android:id="@+id/screensaverOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#010205"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvScreensaverClock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="07:00"
+            android:textColor="#59F59E0B"
+            android:textSize="110sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.12"
+            android:text="ESADORA • SD NEGERI 1 SUKODONO • TEKAN OK / BACK UNTUK KEMBALI"
+            android:textColor="#4D94A3B8"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- FLOATING MIX VOLUME HUD -->
+    <LinearLayout
+        android:id="@+id/volumeHud"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="70dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_countdown_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="VOL MUSIK"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <ProgressBar
+            android:id="@+id/pbVolumeHud"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="110dp"
+            android:layout_height="8dp"
+            android:layout_marginHorizontal="10dp"
+            android:max="100"
+            android:progress="65"
+            android:progressDrawable="@drawable/progress_esadora" />
+
+        <TextView
+            android:id="@+id/tvVolumeHudPct"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="65%"
+            android:textColor="@color/amber_pale"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>

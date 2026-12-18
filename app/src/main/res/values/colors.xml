@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_bg">#03050C</color>
+    <color name="obsidian_surface">#070B16</color>
+    <color name="obsidian_card">#0B1120</color>
+    <color name="amber_primary">#F59E0B</color>
+    <color name="amber_light">#FBBF24</color>
+    <color name="amber_pale">#FDE68A</color>
+    <color name="emerald_primary">#10B981</color>
+    <color name="emerald_light">#6EE7B7</color>
+    <color name="cyan_light">#7DD3FC</color>
+    <color name="rose_light">#FDA4AF</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_muted">#64748B</color>
+    <color name="broadcast_scrim">#F0020308</color>
+</resources>
